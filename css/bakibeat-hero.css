@@ -26,6 +26,10 @@
   --bb-violet: #9B2CFF;           /* effets lumineux uniquement */
   --bb-line: rgba(255, 255, 255, .12);
   --bb-muted: rgba(255, 255, 255, .78);
+     --bb-page-bg: #000000;
+  --bb-page-text: #FFFFFF;
+  --bb-surface: #0A0A0A;
+  --bb-surface-line: rgba(255, 255, 255, .12);
   --font-title: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
   --font-text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --pad-x: clamp(20px, 4.6vw, 88px);
