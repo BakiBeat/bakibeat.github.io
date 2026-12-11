@@ -180,7 +180,11 @@ a { color: inherit; text-decoration: none; }
 .bb-scroll__icon svg { width: clamp(20px, 1.9vw, 36px); height: auto; }
 
 /* ---------- LATEST BEATS ---------- */
-.bb-section { padding: clamp(30px, 2.9vw, 56px) var(--pad-x) 60px; }
+.bb-section {
+  padding: clamp(30px, 2.9vw, 56px) var(--pad-x) 60px;
+  background: var(--bb-page-bg);
+  color: var(--bb-page-text);
+}
 .bb-section__head { display: flex; align-items: center; justify-content: space-between; }
 .bb-section__title {
   display: flex; align-items: center; gap: clamp(14px, 1.45vw, 28px); margin: 0;
