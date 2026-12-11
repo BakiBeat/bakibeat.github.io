@@ -197,7 +197,8 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 1024px) {
-  .bb-nav, .bb-lang { display: none; }
+.bb-nav { display: none; }
+.bb-lang { display: flex; }
   .bb-burger { display: block; }
 }
 @media (max-width: 760px) {
