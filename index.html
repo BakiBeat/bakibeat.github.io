@@ -1,594 +1,118 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>BakiBeat — Beyond sound, into imagination</title>
-  <meta name="description" content="BakiBeat is an independent music producer creating original instrumentals inspired by modern sounds and African musical influences.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BakiBeat — Beyond Sound, Into Imagination.</title>
+  <meta name="description" content="BakiBeat — More than music. A journey through sound.">
   <meta name="theme-color" content="#000000">
 
-  <link rel="icon" href="assets/favicon.ico">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48x48.png">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-
-  <meta property="og:title" content="BakiBeat — Beyond sound, into imagination">
-  <meta property="og:description" content="Original instrumentals. Modern sounds. African influences.">
-  <meta property="og:image" content="assets/BakiBeat_Image_Partage_OpenGraph_1200x630.jpg">
+  <!-- Open Graph / partage réseaux sociaux -->
   <meta property="og:type" content="website">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta property="og:url" content="https://bakibeat.com/">
+  <meta property="og:title" content="BakiBeat — Beyond Sound, Into Imagination.">
+  <meta property="og:description" content="More than music. A journey through sound.">
+  <meta property="og:image" content="https://bakibeat.com/images/BakiBeat_OpenGraph_1200x630.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bakibeat.com/images/BakiBeat_OpenGraph_1200x630.jpg">
 
-  <style>
-    :root {
-      --red: #E60000;
-      --black: #000000;
-      --white: #FFFFFF;
-      --muted: rgba(255,255,255,.72);
-      --line: rgba(255,255,255,.16);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--black);
-      color: var(--white);
-      font-family: 'Inter', sans-serif;
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    .site-header {
-      position: absolute;
-      z-index: 10;
-      top: 0;
-      left: 0;
-      width: 100%;
-      min-height: 100px;
-      padding: 22px 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-      border-bottom: 1px solid rgba(255,255,255,.13);
-    }
-
-    .brand img {
-      display: block;
-      width: 230px;
-      max-width: 38vw;
-      height: auto;
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-      gap: 28px;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 24px;
-    }
-
-    nav a {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      transition: color .2s ease;
-    }
-
-    nav a:hover {
-      color: var(--red);
-    }
-
-    .language {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
-
-    .language button {
-      border: 0;
-      background: transparent;
-      color: rgba(255,255,255,.55);
-      cursor: pointer;
-      padding: 5px 0;
-    }
-
-    .language button.active,
-    .language button:hover {
-      color: var(--white);
-    }
-
-    .language span {
-      color: var(--red);
-    }
-
-    .hero {
-      min-height: 100vh;
-      min-height: 100svh;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 150px 24px 90px;
-      background-image:
-        linear-gradient(to bottom, rgba(0,0,0,.48), rgba(0,0,0,.22) 45%, rgba(0,0,0,.78)),
-        url("assets/BakiBeat_Site_Hero_Fond_1920x1080.jpg");
-      background-size: cover;
-      background-position: center;
-    }
-
-    .hero-content {
-      width: 100%;
-      max-width: 900px;
-      margin: auto;
-    }
-
-    .eyebrow {
-      color: var(--white);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 5px;
-      text-transform: uppercase;
-      margin-bottom: 25px;
-    }
-
-    .hero h1 {
-      font-size: clamp(38px, 7vw, 76px);
-      font-family: 'Bricolage Grotesque', sans-serif;
-      line-height: 1.08;
-      font-weight: 800;
-      letter-spacing: -2px;
-      text-transform: uppercase;
-      max-width: 850px;
-      margin: 0 auto 25px;
-    }
-
-    .hero h1 span {
-      color: var(--red);
-    }
-
-    .hero .slogan {
-      color: var(--white);
-      font-size: clamp(14px, 2vw, 19px);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .hero-line {
-      width: 54px;
-      height: 3px;
-      background: var(--red);
-      margin: 35px auto 0;
-    }
-
-    .section {
-      padding: 110px 8%;
-      scroll-margin-top: 30px;
-    }
-
-    .section-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .section-label {
-      color: var(--red);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-
-    .section h2 {
-      font-size: clamp(30px, 5vw, 48px);
-      font-family: 'Bricolage Grotesque', sans-serif;
-      line-height: 1.15;
-      letter-spacing: -1px;
-      text-transform: uppercase;
-      margin-bottom: 28px;
-    }
-
-    .section p {
-      max-width: 760px;
-      color: var(--muted);
-      font-size: 16px;
-      margin-bottom: 18px;
-    }
-
-    .about {
-      background: var(--black);
-    }
-
-    .about-content {
-      max-width: 800px;
-    }
-
-    .instrumentals {
-      background: #080808;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .instrumental-note {
-      margin-top: 35px;
-      padding: 28px;
-      border: 1px solid var(--line);
-      border-left: 3px solid var(--red);
-      max-width: 700px;
-    }
-
-    .instrumental-note p {
-      margin: 0;
-    }
-
-    .store {
-      text-align: center;
-    }
-
-    .store .section-inner {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .store p {
-      text-align: center;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 52px;
-      padding: 14px 28px;
-      margin-top: 22px;
-      background: var(--red);
-      color: var(--white);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      transition: background .2s ease, transform .2s ease;
-    }
-
-    .button:hover {
-      background: #bd0000;
-      transform: translateY(-2px);
-    }
-
-    .youtube {
-      background: #080808;
-      border-top: 1px solid var(--line);
-      text-align: center;
-    }
-
-    .youtube .section-inner {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .contact {
-      text-align: center;
-    }
-
-    .contact .section-inner {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .email-link {
-      color: var(--white);
-      font-size: clamp(17px, 3vw, 24px);
-      border-bottom: 2px solid var(--red);
-      padding-bottom: 6px;
-      margin-top: 15px;
-    }
-
-    .email-link:hover {
-      color: var(--red);
-    }
-
-    footer {
-      padding: 28px 6%;
-      border-top: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    footer p {
-      color: rgba(255,255,255,.5);
-      font-size: 11px;
-      letter-spacing: 1px;
-    }
-
-    .footer-brand {
-      color: var(--white);
-      font-weight: 800;
-      letter-spacing: 2px;
-    }
-
-    .footer-brand span {
-      color: var(--red);
-    }
-
-    @media (max-width: 850px) {
-      .site-header {
-        position: absolute;
-        padding: 18px 5%;
-        min-height: auto;
-        flex-direction: column;
-        gap: 16px;
-      }
-
-      .brand img {
-        width: 190px;
-        max-width: 65vw;
-      }
-
-      .header-right {
-        justify-content: center;
-        gap: 14px;
-      }
-
-      nav {
-        justify-content: center;
-        gap: 15px;
-      }
-
-      nav a {
-        font-size: 9px;
-        letter-spacing: 1px;
-      }
-
-      .hero {
-        padding-top: 190px;
-      }
-
-      .section {
-        padding: 80px 7%;
-      }
-    }
-
-    @media (max-width: 420px) {
-      nav {
-        gap: 11px;
-      }
-
-      nav a {
-        font-size: 8px;
-      }
-
-      .hero h1 {
-        letter-spacing: -1px;
-      }
-
-      footer {
-        justify-content: center;
-        text-align: center;
-      }
-    }
-  </style>
+  <link rel="icon" type="image/svg+xml" href="logo/favicon.svg">
+  <link rel="preload" href="fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="images/BakiBeat_Hero_Fond_1920x1080.webp" type="image/webp">
+  <link rel="stylesheet" href="css/bakibeat-hero.css">
 </head>
-
 <body>
 
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="BakiBeat home">
-      <img src="assets/BakiBeat_Logo_En-tete_Site.svg" alt="BakiBeat — Music Producer">
+  <header class="bb-header">
+    <a class="bb-logo" href="/" aria-label="BakiBeat — accueil">
+      <img src="logo/BakiBeat_Logo_En-tete_Site.svg" alt="BakiBeat" width="469" height="100">
     </a>
 
-    <div class="header-right">
-      <nav aria-label="Main navigation">
-        <a href="#about" data-en="About" data-fr="À propos">About</a>
-        <a href="#instrumentals" data-en="Instrumentals" data-fr="Instrumentales">Instrumentals</a>
-        <a href="#store" data-en="Store" data-fr="Boutique">Store</a>
-        <a href="#youtube" data-en="YouTube" data-fr="YouTube">YouTube</a>
-        <a href="#contact" data-en="Contact" data-fr="Contact">Contact</a>
-      </nav>
+    <nav class="bb-nav" aria-label="Menu principal">
+     <a href="#home" aria-current="page">Home</a>
+     <a href="#beats">Beats</a>
+   <a href="#albums">Albums</a>
+    <a href="#videos">Videos</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
 
-      <div class="language" aria-label="Language selector">
-        <button type="button" class="active" data-language="en">EN</button>
-        <span>|</span>
-        <button type="button" data-language="fr">FR</button>
-      </div>
-    </div>
+    <a class="bb-lang" href="/fr/" aria-label="Langue : English / Français">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 2.9 4.2 6.1 4.2 9.5s-1.4 6.6-4.2 9.5M12 2.5C9.2 5.4 7.8 8.6 7.8 12s1.4 6.6 4.2 9.5"/>
+      </svg>
+      <span class="on">EN</span><span class="sep">|</span><span class="off">FR</span>
+    </a>
+
+    <button class="bb-burger" aria-label="Ouvrir le menu">
+      <svg width="28" height="28" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
   </header>
 
   <main>
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <p class="eyebrow" data-en="Independent Music Producer" data-fr="Producteur de musique indépendant">
-          Independent Music Producer
-        </p>
-
-        <h1>
-          <span data-en="Beyond sound," data-fr="Au-delà du son,">Beyond sound,</span><br>
-          <span data-en="into imagination." data-fr="dans l'imagination.">into imagination.</span>
-        </h1>
-
-        <p class="slogan" data-en="Modern sounds · African influences" data-fr="Sonorités modernes · Influences africaines">
-          Modern sounds · African influences
-        </p>
-
-        <div class="hero-line"></div>
-      </div>
-    </section>
-
-    <section class="section about" id="about">
-      <div class="section-inner about-content">
-        <div class="section-label" data-en="The universe" data-fr="L'univers">The universe</div>
-
-        <h2 data-en="More than music." data-fr="Bien plus que de la musique.">
-          More than music.
-        </h2>
-
-        <p data-en="BakiBeat is an independent music producer creating original instrumentals inspired by modern sounds, electronic production and the richness of African musical influences."
-           data-fr="BakiBeat est un producteur de musique indépendant qui crée des instrumentales originales inspirées des sonorités modernes, de la production électronique et de la richesse des influences musicales africaines.">
-          BakiBeat is an independent music producer creating original instrumentals inspired by modern sounds, electronic production and the richness of African musical influences.
-        </p>
-
-        <p data-en="Exploring different sounds, rhythms and musical worlds, BakiBeat is not limited to a single genre or style."
-           data-fr="En explorant différents sons, rythmes et univers musicaux, BakiBeat ne se limite à aucun genre ni à aucun style particulier.">
-          Exploring different sounds, rhythms and musical worlds, BakiBeat is not limited to a single genre or style.
-        </p>
-
-        <p data-en="Each instrumental is an invitation to feel, imagine and travel beyond sound."
-           data-fr="Chaque instrumentale est une invitation à ressentir, imaginer et voyager au-delà du son.">
-          Each instrumental is an invitation to feel, imagine and travel beyond sound.
-        </p>
-      </div>
-    </section>
-
-    <section class="section instrumentals" id="instrumentals">
-      <div class="section-inner">
-        <div class="section-label" data-en="The sound" data-fr="Le son">The sound</div>
-
-        <h2 data-en="Instrumentals" data-fr="Instrumentales">Instrumentals</h2>
-
-        <p data-en="Original music. Distinct atmospheres. A world of sounds to explore."
-           data-fr="Des créations originales. Des atmosphères singulières. Un univers sonore à explorer.">
-          Original music. Distinct atmospheres. A world of sounds to explore.
-        </p>
-
-        <div class="instrumental-note">
-          <p data-en="The BakiBeat catalogue is currently being prepared. New instrumentals will be available here soon."
-             data-fr="Le catalogue BakiBeat est actuellement en préparation. De nouvelles instrumentales seront bientôt disponibles ici.">
-            The BakiBeat catalogue is currently being prepared. New instrumentals will be available here soon.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section store" id="store">
-      <div class="section-inner">
-        <div class="section-label" data-en="Licensing" data-fr="Licences">Licensing</div>
-
-        <h2 data-en="Listen &amp; Buy" data-fr="Écouter &amp; acheter">Listen &amp; Buy</h2>
-
-        <p data-en="Discover the BakiBeat catalogue and explore instrumental licensing opportunities."
-           data-fr="Découvrez le catalogue BakiBeat et les possibilités de licence des instrumentales.">
-          Discover the BakiBeat catalogue and explore instrumental licensing opportunities.
-        </p>
-
-        <p data-en="The official store is coming soon."
-           data-fr="La boutique officielle sera bientôt disponible.">
-          The official store is coming soon.
-        </p>
-      </div>
-    </section>
-
-    <section class="section youtube" id="youtube">
-      <div class="section-inner">
-        <div class="section-label" data-en="Watch &amp; listen" data-fr="Voir &amp; écouter">Watch &amp; listen</div>
-
-        <h2 data-en="BakiBeat on YouTube" data-fr="BakiBeat sur YouTube">BakiBeat on YouTube</h2>
-
-        <p data-en="Explore the official BakiBeat channel for music, instrumentals and future releases."
-           data-fr="Retrouvez la chaîne officielle BakiBeat pour découvrir les musiques, les instrumentales et les prochaines sorties.">
-          Explore the official BakiBeat channel for music, instrumentals and future releases.
-        </p>
-
-        <a class="button" href="https://www.youtube.com/@BakiBeatOfficial" target="_blank" rel="noopener noreferrer"
-           data-en="Visit the channel" data-fr="Visiter la chaîne">
-          Visit the channel
+   <section class="bb-hero" id="home" aria-label="BakiBeat">
+      <div class="bb-hero__content">
+        <p class="bb-kicker">Space for creativity</p>
+        <h1 class="bb-title">Beyond Sound,<br><span class="red">Into</span> <span class="nw">Imagination<span class="dot" aria-hidden="true"></span></span></h1>
+        <p class="bb-sub">More than music. A journey through sound.</p>
+        <a class="bb-btn" href="/beats/">Explore beats
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17L20 12z"/></svg>
         </a>
       </div>
-    </section>
 
-    <section class="section contact" id="contact">
-      <div class="section-inner">
-        <div class="section-label" data-en="Get in touch" data-fr="Entrer en contact">Get in touch</div>
-
-        <h2 data-en="Let's connect." data-fr="Restons en contact.">Let's connect.</h2>
-
-        <p data-en="For professional enquiries, collaborations and licensing questions."
-           data-fr="Pour toute demande professionnelle, collaboration ou question concernant les licences.">
-          For professional enquiries, collaborations and licensing questions.
-        </p>
-
-        <a class="email-link" href="mailto:contact@bakibeat.com">contact@bakibeat.com</a>
+      <div class="bb-scroll">
+        <span class="bb-scroll__icon">
+          <svg viewBox="0 0 24 38" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="21" height="35" rx="10.5"/><path d="M12 8v7M8.5 24l3.5 3.5 3.5-3.5M12 20v7"/>
+          </svg>
+        </span>
+        <span>Scroll to explore</span>
       </div>
     </section>
+
+  <section class="bb-section" id="beats" aria-labelledby="latest">
+      <div class="bb-section__head">
+        <h2 class="bb-section__title" id="latest">Latest beats</h2>
+        <a class="bb-viewall" href="/beats/">View all
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="bb-grid">
+        <a class="bb-card" href="#" aria-label="Beat 1"></a>
+        <a class="bb-card" href="#" aria-label="Beat 2"></a>
+        <a class="bb-card" href="#" aria-label="Beat 3"></a>
+        <a class="bb-card" href="#" aria-label="Beat 4"></a>
+      </div>
+    </section>
+<section class="bb-section" id="albums" aria-labelledby="albums-title">
+  <div class="bb-section__head">
+    <h2 class="bb-section__title" id="albums-title">Albums</h2>
+  </div>
+  <p>Discover the BakiBeat projects and musical journeys.</p>
+</section>
+<section class="bb-section" id="videos" aria-labelledby="videos-title">
+  <div class="bb-section__head">
+    <h2 class="bb-section__title" id="videos-title">Videos</h2>
+  </div>
+  <p>Discover the BakiBeat universe through music videos and visual creations.</p>
+</section>
+<section class="bb-section" id="about" aria-labelledby="about-title">
+  <div class="bb-section__head">
+    <h2 class="bb-section__title" id="about-title">About BakiBeat</h2>
+  </div>
+  <p>BakiBeat is a creative space where music, rhythm and imagination come together.</p>
+</section>
+<section class="bb-section" id="contact" aria-labelledby="contact-title">
+  <div class="bb-section__head">
+    <h2 class="bb-section__title" id="contact-title">Contact</h2>
+  </div>
+  <p>Have a project in mind? Let's create something together.</p>
+  <a class="bb-btn" href="mailto:contact@bakibeat.com">Get in touch</a>
+</section>
   </main>
-
-  <footer>
-    <p class="footer-brand">BAKI<span>BEAT</span></p>
-    <p>© <span id="year"></span> BakiBeat. <span data-en="All rights reserved." data-fr="Tous droits réservés.">All rights reserved.</span></p>
-    <p data-en="Beyond sound, into imagination." data-fr="Au-delà du son, dans l'imagination.">
-      Beyond sound, into imagination.
-    </p>
-  </footer>
-
-  <script>
-    const languageButtons = document.querySelectorAll("[data-language]");
-    const translatedElements = document.querySelectorAll("[data-en][data-fr]");
-
-    function setLanguage(language) {
-      document.documentElement.lang = language;
-
-      translatedElements.forEach((element) => {
-        element.textContent = element.dataset[language];
-      });
-
-      languageButtons.forEach((button) => {
-        button.classList.toggle(
-          "active",
-          button.dataset.language === language
-        );
-      });
-
-      localStorage.setItem("bakibeat-language", language);
-    }
-
-    languageButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        setLanguage(button.dataset.language);
-      });
-    });
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    const savedLanguage = localStorage.getItem("bakibeat-language");
-    setLanguage(savedLanguage === "fr" ? "fr" : "en");
-  </script>
 
 </body>
 </html>
