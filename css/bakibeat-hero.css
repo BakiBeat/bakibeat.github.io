@@ -44,8 +44,8 @@
 html { background: var(--bb-black); }
 body {
   margin: 0;
-  background: var(--bb-black);
-  color: var(--bb-white);
+  background: var(--bb-page-bg);
+  color: var(--bb-page-text);
   font-family: var(--font-text);
   -webkit-font-smoothing: antialiased;
 }
