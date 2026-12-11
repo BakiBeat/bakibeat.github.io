@@ -277,26 +277,68 @@
     </section>
   </main>
 
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const burger = document.querySelector(".bb-burger");
-      const menu = document.querySelector("#bb-mobile-menu");
+ 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const burger = document.querySelector(".bb-burger");
+  const menu = document.querySelector("#bb-mobile-menu");
+  const themeToggle = document.querySelector("#bb-theme-toggle");
 
-      if (!burger || !menu) return;
+  if (burger && menu) {
+    burger.addEventListener("click", function () {
+      const isOpen = burger.getAttribute("aria-expanded") === "true";
 
-      burger.addEventListener("click", function () {
-        const isOpen = burger.getAttribute("aria-expanded") === "true";
-        burger.setAttribute("aria-expanded", String(!isOpen));
-        menu.hidden = isOpen;
-      });
+      burger.setAttribute("aria-expanded", String(!isOpen));
+      menu.hidden = isOpen;
+    });
 
-      menu.querySelectorAll("a").forEach(function (link) {
-        link.addEventListener("click", function () {
-          menu.hidden = true;
-          burger.setAttribute("aria-expanded", "false");
-        });
+    menu.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        menu.hidden = true;
+        burger.setAttribute("aria-expanded", "false");
       });
     });
-  </script>
+  }
+
+  if (themeToggle) {
+    let savedTheme = "dark";
+
+    try {
+      savedTheme = localStorage.getItem("bb-theme") || "dark";
+    } catch (error) {}
+
+    const theme = savedTheme === "light" ? "light" : "dark";
+
+    function applyTheme(selectedTheme) {
+      document.documentElement.setAttribute("data-theme", selectedTheme);
+
+      const isLight = selectedTheme === "light";
+
+      themeToggle.textContent = isLight ? "Mode sombre" : "Mode clair";
+      themeToggle.setAttribute("aria-pressed", String(isLight));
+      themeToggle.setAttribute(
+        "aria-label",
+        isLight ? "Passer en mode sombre" : "Passer en mode clair"
+      );
+    }
+
+    applyTheme(theme);
+
+    themeToggle.addEventListener("click", function () {
+      const currentTheme =
+        document.documentElement.getAttribute("data-theme");
+
+      const newTheme = currentTheme === "light" ? "dark" : "light";
+
+      try {
+        localStorage.setItem("bb-theme", newTheme);
+      } catch (error) {}
+
+      applyTheme(newTheme);
+    });
+  }
+});
+</script>
+
 </body>
 </html>
