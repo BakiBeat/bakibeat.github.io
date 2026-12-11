@@ -199,10 +199,12 @@ a { color: inherit; text-decoration: none; }
   display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 1.8vw, 34px);
   margin-top: clamp(18px, 1.6vw, 30px);
 }
-.bb-card {
-  aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden;
-  border: 1px solid var(--bb-line);
-  background: radial-gradient(120% 90% at 30% 0%, rgba(230,0,0,.75), rgba(0,0,0,0) 60%), #0a0a0a;
+..bb-card {
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--bb-surface-line);
+  background: radial-gradient(120% 90% at 30% 0%, rgba(230,0,0,.75), rgba(0,0,0,0) 60%), var(--bb-surface);
 }
 .bb-card:nth-child(2) { background: radial-gradient(120% 90% at 70% 0%, rgba(155,44,255,.35), rgba(0,0,0,0) 60%), #0a0a0a; }
 .bb-card:nth-child(3) { background: radial-gradient(120% 90% at 50% 0%, rgba(230,0,0,.45), rgba(0,0,0,0) 60%), #0a0a0a; }
