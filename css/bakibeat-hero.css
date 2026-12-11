@@ -34,7 +34,12 @@
   --font-text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --pad-x: clamp(20px, 4.6vw, 88px);
 }
-
+:root[data-theme="light"] {
+  --bb-page-bg: #F5F5F5;
+  --bb-page-text: #111111;
+  --bb-surface: #FFFFFF;
+  --bb-surface-line: rgba(0, 0, 0, .12);
+}
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--bb-black); }
 body {
