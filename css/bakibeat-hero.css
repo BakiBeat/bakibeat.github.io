@@ -325,3 +325,22 @@ a { color: inherit; text-decoration: none; }
 .bb-theme-toggle:hover {
   color: var(--bb-red);
 }
+/* BakiBeat — Menu mobile en mode clair */
+:root[data-theme="light"] .bb-mobile-menu {
+  background: #FFFFFF;
+  border-bottom-color: rgba(0, 0, 0, .12);
+}
+
+:root[data-theme="light"] .bb-mobile-menu a {
+  color: #111111;
+  border-bottom-color: rgba(0, 0, 0, .12);
+}
+
+:root[data-theme="light"] .bb-mobile-menu a:last-child {
+  color: var(--bb-red);
+}
+
+:root[data-theme="light"] .bb-theme-toggle {
+  color: #111111;
+  border-bottom-color: rgba(0, 0, 0, .12);
+}
