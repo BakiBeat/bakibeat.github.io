@@ -110,6 +110,43 @@
       background-size: cover;
       background-repeat: no-repeat;
     }
+        .bb-footer {
+      background: #000000;
+      color: #ffffff;
+      padding: 35px 20px;
+      text-align: center;
+      border-top: 2px solid #E60000;
+      font-family: "Inter", sans-serif;
+    }
+
+    .bb-footer__slogan {
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .bb-footer__socials {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .bb-footer__socials a {
+      color: #ffffff;
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .bb-footer__socials a:hover {
+      color: #E60000;
+    }
+
+    .bb-footer__copyright {
+      color: #aaaaaa;
+      font-size: 12px;
+    }
   </style>
 </head>
 
@@ -276,7 +313,25 @@
       </div>
     </section>
   </main>
+  <footer class="bb-footer">
+    <p class="bb-footer__slogan">
+      Au-delà du son, vers l'imaginaire.
+    </p>
 
+    <div class="bb-footer__socials">
+      <a href="https://www.instagram.com/bakibeatofficial/" target="_blank" rel="noopener noreferrer">
+        Instagram
+      </a>
+
+      <a href="https://www.youtube.com/@BakiBeatOfficial" target="_blank" rel="noopener noreferrer">
+        YouTube
+      </a>
+    </div>
+
+    <p class="bb-footer__copyright">
+      © 2026 BakiBeat. Tous droits réservés.
+    </p>
+  </footer>
  
 <script>
 document.addEventListener("DOMContentLoaded", function () {
